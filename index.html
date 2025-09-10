@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ DPX FF LIKE APP ✨</title>
+    <style>
+        /* --- Estilos y animaciones CSS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+        /* Definición de las animaciones (Keyframes) */
+        @keyframes gradient-background {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes gradient-text {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes button-glow {
+            0% { box-shadow: 0 0 5px #007bff, 0 0 10px #007bff; }
+            50% { box-shadow: 0 0 20px #007bff, 0 0 30px #007bff; }
+            100% { box-shadow: 0 0 5px #007bff, 0 0 10px #007bff; }
+        }
+
+        :root {
+            --primary-color: #007bff;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --surface-color: rgba(30, 30, 30, 0.8);
+            --text-color: #e0e0e0;
+            --text-muted-color: #a0a0a0;
+            --border-color: #444;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1c1c2e);
+            background-size: 400% 400%;
+            animation: gradient-background 15s ease infinite;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--surface-color);
+            padding: 30px 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #4f8ff7, #ffffff, #68e0cf, #4f8ff7);
+            background-size: 200% auto;
+            color: #fff;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-text 4s linear infinite;
+        }
+
+        .subtitle { color: var(--text-muted-color); margin-bottom: 30px; }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #ccc; }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            background-color: rgba(0, 0, 0, 0.3);
+            color: var(--text-color);
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+        }
+
+        .input-group small { display: block; margin-top: 5px; font-size: 0.8em; color: var(--text-muted-color); }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            animation: button-glow 3s infinite;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            animation-play-state: paused;
+        }
+
+        button:disabled { background-color: #555; cursor: not-allowed; animation: none; }
+        
+        #result-container {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            display: none;
+        }
+        #result-container.loading { display: block; background-color: #2a2a2e; color: var(--text-muted-color); text-align: center; }
+        #result-container.success { display: block; background-color: #1a2c21; border: 1px solid var(--success-color); }
+        #result-container.error { display: block; background-color: #2f1c1f; border: 1px solid var(--error-color); text-align: center; font-weight: 500; }
+        .result-card img { width: 100%; border-radius: 8px; margin-bottom: 20px; }
+        .result-details p { margin: 8px 0; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+        .result-details p:last-child { border-bottom: none; }
+        .result-details p span:first-child { color: var(--text-muted-color); margin-right: 10px; }
+        .result-details p span:last-child { font-weight: 700; text-align: right; }
+        .promo { margin-top: 25px; font-size: 0.9em; }
+        .promo a { color: var(--primary-color); text-decoration: none; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+    <!-- --- Estructura HTML --- -->
+    <div class="container">
+        <h1>✨ DPX FF LIKE APP ✨</h1>
+        <p class="subtitle">Send likes to your Free Fire UID.</p>
+
+        <form id="like-form">
+            <div class="input-group">
+                <label for="api-key">Access key  </label>
+                <input type="password" id="api-key" name="DPX 143" placeholder="Enter Your Key" required>
+            </div>
+
+            <div class="input-group">
+                <label for="region">Region</label>
+                <input type="text" id="region" name="region" value="ind" placeholder="e.g., ind" required>
+                <small>Currently, only the `ind` region is supported.</small>
+            </div>
+
+            <div class="input-group">
+                <label for="uid">User ID (UID)</label>
+                <input type="text" id="uid" name="uid" placeholder="Enter your in-game UID" required pattern="\d+">
+            </div>
+
+            <button type="submit" id="submit-btn">Send Likes</button>
+        </form>
+
+        <div id="result-container"></div>
+        
+        <div class="promo">
+            <p>Don't have a key? <a href="https://t.me/Dpx_Army_ff_01" target="_blank">Contact to purchase</a></p>
+        </div>
+    </div>
+
+    <!-- --- Lógica JavaScript (sin cambios) --- -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('like-form');
+            const keyInput = document.getElementById('api-key');
+            const regionInput = document.getElementById('region');
+            const uidInput = document.getElementById('uid');
+            const submitBtn = document.getElementById('submit-btn');
+            const resultContainer = document.getElementById('result-container');
+
+            const THUMBNAIL_URL = "https://i.supaimg.com/5cc41277-922b-46bc-982a-fe33b67cdb6c.png";
+            const BOT_USERNAME = "@DPX_VIP_LIKE_BOT";
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const key = keyInput.value.trim();
+                const region = regionInput.value.trim().toLowerCase();
+                const uid = uidInput.value.trim();
+
+                submitBtn.disabled = true;
+                resultContainer.style.display = 'block';
+                resultContainer.className = 'loading';
+                resultContainer.innerHTML = '🚀 Verifying key and connecting to API...';
+
+                if (!key || !region || !uid) {
+                    showError('Please fill out all fields.');
+                    submitBtn.disabled = false;
+                    return;
+                }
+                
+                const apiUrl = `https://Dpx-army-like.vercel.app/like?key=${key}&server_name=${region}&uid=${uid}`;
+
+                try {
+                    const response = await fetch(apiUrl, { timeout: 30000 });
+                    if (!response.ok) {
+                         const errorText = await response.text();
+                         throw new Error(`Server Error (${response.status}): ${errorText}`);
+                    }
+                    const data = await response.json();
+                    if (data.status === 1) {
+                        showSuccess(data, region, uid);
+                    } else {
+                        showError(data.message || 'The API returned an error.');
+                    }
+                } catch (error) {
+                    console.error('Fetch error:', error);
+                    showError(error.message || 'Connection Error. The server is not responding.');
+                } finally {
+                    submitBtn.disabled = false;
+                }
+            });
+
+            function showSuccess(data, region, uid) {
+                resultContainer.className = 'success';
+                resultContainer.innerHTML = `
+                    <div class="result-card">
+                        <img src="${THUMBNAIL_URL}" alt="Result">
+                        <div class="result-details">
+                            <p><span>🆔 | UID:</span> <span>${uid}</span></p>
+                            <p><span>👤 | Name:</span> <span>${data.PlayerNickname || 'N/A'}</span></p>
+                            <p><span>🌍 | Region:</span> <span>${region.toUpperCase()}</span></p>
+                            <p><span>✅ | Likes Before:</span> <span>${data.LikesbeforeCommand || 'N/A'}</span></p>
+                            <p><span>🔥 | Likes After:</span> <span>${data.LikesafterCommand || 'N/A'}</span></p>
+                            <p><span>🤖 | Likes Sent:</span> <span>${data.LikesGivenByAPI || 'N/A'}</span></p>
+                            <p><span>-</span> <span>-</span></p>
+                            <p><span>👤 | Sent By:</span> <span>${BOT_USERNAME}</span></p>
+                        </div>
+                    </div>`;
+            }
+
+            function showError(message) {
+                resultContainer.className = 'error';
+                resultContainer.innerHTML = `⚠️ <strong>Request Error:</strong><br>${message}`;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
